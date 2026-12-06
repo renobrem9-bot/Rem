@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102c55">
+  <title>Admin | SDN 022 Tenggarong</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:#f5f6f8}.admin-shell{max-width:1040px;margin:48px auto;padding:0 20px}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+    .admin-top h1{font:800 27px Manrope,sans-serif;color:#102c55;margin:0}
+    .admin-card{background:white;border:1px solid #e7eaf0;border-radius:12px;padding:24px;box-shadow:0 12px 35px #102c550b;margin-bottom:18px}
+    .admin-card h2{font:700 18px Manrope;margin:0 0 18px;color:#102c55}
+    .field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#42516a}
+    .field input,.field textarea,.field select{width:100%;border:1px solid #dce1e8;border-radius:7px;padding:12px;font:14px "DM Sans",sans-serif;background:#fff;color:#17263b}
+    .field textarea{min-height:100px;resize:vertical}
+    .admin-btn{border:0;border-radius:6px;padding:11px 16px;background:#102c55;color:#fff;font-weight:700;cursor:pointer}
+    .admin-btn.secondary{background:#e9edf3;color:#102c55}.admin-btn.danger{background:#a83232}
+    .admin-actions{display:flex;gap:9px;flex-wrap:wrap}.hidden{display:none!important}
+    .status{font-size:12px;margin-top:12px;color:#586579;white-space:pre-wrap}.status.error{color:#b42318}.status.ok{color:#18794e}
+    .data-row{border-top:1px solid #edf0f3;padding:15px 0;display:flex;justify-content:space-between;gap:15px;align-items:center}
+    .data-row strong{display:block;font:700 14px Manrope}.data-row small{color:#788497;font-size:11px}.data-row p{margin:5px 0;color:#586579;font-size:13px}
+    .tag{font-size:10px;background:#edf3fa;color:#25466d;padding:5px 8px;border-radius:30px}
+    .section-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.section-grid .admin-card{margin:0}
+    @media(max-width:700px){.admin-shell{margin:25px auto}.admin-card{padding:18px}.admin-top{align-items:flex-start;flex-direction:column}.data-row{align-items:flex-start;flex-direction:column}.section-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="admin-top">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> PANEL PENGELOLAAN</div><h1>Admin SDN 022 Tenggarong</h1></div>
+      <a class="text-link" href="index.html">← Lihat website</a>
+    </div>
+    <section class="admin-card" id="loginCard">
+      <h2>Login Admin</h2>
+      <form id="loginForm">
+        <div class="field"><label for="email">Email admin</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button class="admin-btn" type="submit">Masuk</button>
+      </form>
+      <p class="status" id="loginStatus">Gunakan akun admin yang sudah didaftarkan melalui Supabase.</p>
+    </section>
+
+    <div id="dashboard" class="hidden">
+      <div class="admin-card">
+        <div class="admin-top"><div><span class="tag" id="signedInAs">Admin</span><h2 style="margin:10px 0 0">Kelola konten sekolah</h2></div><button class="admin-btn secondary" id="logoutBtn">Keluar</button></div>
+      </div>
+      <div class="section-grid">
+        <section class="admin-card">
+          <h2>Pengumuman sekolah</h2>
+          <form id="announcementForm">
+            <input id="announcementId" type="hidden">
+            <div class="field"><label for="announcementTitle">Judul pengumuman</label><input id="announcementTitle" maxlength="160" required></div>
+            <div class="field"><label for="announcementContent">Isi pengumuman</label><textarea id="announcementContent" required></textarea></div>
+            <div class="admin-actions"><button class="admin-btn" id="saveAnnouncementBtn">Terbitkan pengumuman</button><button class="admin-btn secondary" type="button" data-reset="announcement">Kosongkan</button></div>
+            <p class="status" id="announcementStatus"></p>
+          </form>
+          <h2 style="margin-top:24px">Daftar pengumuman</h2><div id="announcementList">Memuat…</div>
+        </section>
+        <section class="admin-card">
+          <h2>Jadwal pelajaran</h2>
+          <form id="scheduleForm">
+            <input id="scheduleId" type="hidden">
+            <div class="field"><label for="scheduleDay">Hari</label><select id="scheduleDay" required><option value="">Pilih hari</option><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option></select></div>
+            <div class="field"><label for="schedulePeriod">Jam ke / sesi</label><input id="schedulePeriod" placeholder="Contoh: Jam ke-1"></div>
+            <div class="field"><label for="scheduleSubject">Mata pelajaran</label><input id="scheduleSubject" required></div>
+            <div class="field"><label for="scheduleTeacher">Guru</label><input id="scheduleTeacher"></div>
+            <div class="field"><label for="scheduleStart">Mulai</label><input id="scheduleStart" type="time"></div>
+            <div class="field"><label for="scheduleEnd">Selesai</label><input id="scheduleEnd" type="time"></div>
+            <div class="admin-actions"><button class="admin-btn" id="saveScheduleBtn">Simpan jadwal</button><button class="admin-btn secondary" type="button" data-reset="schedule">Kosongkan</button></div>
+            <p class="status" id="scheduleStatus"></p>
+          </form>
+          <h2 style="margin-top:24px">Daftar jadwal</h2><div id="scheduleList">Memuat…</div>
+        </section>
+      </div>
+      <section class="admin-card" style="margin-top:18px">
+        <h2>Berita sekolah</h2>
+        <form id="newsForm">
+          <input id="newsId" type="hidden">
+          <div class="field"><label for="newsTitle">Judul berita</label><input id="newsTitle" maxlength="160" required></div>
+          <div class="field"><label for="newsExcerpt">Ringkasan</label><textarea id="newsExcerpt" maxlength="500" required></textarea></div>
+          <div class="field"><label for="newsBody">Isi berita</label><textarea id="newsBody" required></textarea></div>
+          <div class="field"><label for="newsImage">URL foto (opsional)</label><input id="newsImage" type="url" placeholder="https://..."></div>
+          <div class="admin-actions"><button class="admin-btn" type="submit" id="saveNewsBtn">Terbitkan berita</button><button class="admin-btn secondary" type="button" data-reset="news">Kosongkan</button></div>
+          <p class="status" id="newsStatus"></p>
+        </form>
+        <h2 style="margin-top:24px">Daftar berita</h2><div id="newsList">Memuat…</div>
+      </section>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

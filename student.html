@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c55"><title>Portal Siswa | SDN 022 Tenggarong</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#f4f6f9}.portal{max-width:1100px;margin:35px auto;padding:0 20px}.portal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:15px}.portal-head h1{font:800 26px Manrope;color:#102c55;margin:6px 0}.panel{background:white;border:1px solid #e7ebf0;border-radius:13px;padding:22px;box-shadow:0 10px 30px #102c5509;margin-bottom:18px}.panel h2{font:700 17px Manrope;color:#102c55;margin:0 0 16px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#42516a}.field input{border:1px solid #dce2e9;border-radius:7px;padding:12px;font:14px "DM Sans",sans-serif}.btn{border:0;border-radius:7px;background:#102c55;color:white;padding:12px 17px;font-weight:700;cursor:pointer}.btn.light{background:#eaf0f7;color:#102c55}.status{font-size:12px;white-space:pre-wrap;color:#59677a}.status.error{color:#b42318}.status.ok{color:#18794e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid #dce3eb;background:white;color:#33445d;padding:9px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}.tab.active{background:#102c55;color:#fff;border-color:#102c55}.item{padding:14px 0;border-top:1px solid #edf0f4}.item:first-child{border-top:0}.item h3{font:700 14px Manrope;margin:0 0 6px;color:#172b46}.item p{font-size:12px;line-height:1.7;color:#637084;margin:5px 0}.item small{font-size:10px;color:#9a7b43}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{font-size:12px;color:#778397}.profile-line{padding:11px 0;border-bottom:1px solid #edf0f4;font-size:13px}.profile-line b{display:inline-block;min-width:115px;color:#526178}.hidden{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}.portal-head{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<div class="portal">
+ <header class="portal-head"><a class="brand" href="index.html"><div class="brand-mark">022</div><div class="brand-copy"><strong>SDN 022 TENGGARONG</strong><small>PORTAL SISWA</small></div></a><span class="muted">Portal resmi siswa</span></header>
+ <section class="panel" id="loginPanel"><h2>Masuk ke Portal Siswa</h2><p class="muted">Gunakan email dan password akun yang diberikan oleh sekolah.</p>
+  <form id="loginForm"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn">Masuk</button></form><p class="status" id="loginStatus"></p>
+ </section>
+ <section id="portalPanel" class="hidden">
+  <div class="panel"><div class="portal-head"><div><div class="muted">SELAMAT DATANG</div><h1 id="studentName">Siswa</h1><div class="muted" id="studentClass"></div></div><button class="btn light" id="logout">Keluar</button></div></div>
+  <div class="tabs"><button class="tab active" data-tab="announcements">Pengumuman</button><button class="tab" data-tab="schedule">Jadwal pelajaran</button><button class="tab" data-tab="profile">Profil siswa</button><button class="tab" data-tab="news">Berita sekolah</button></div>
+  <div class="panel" id="contentPanel"><div id="tabContent"></div></div>
+ </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="student.js"></script>
+</body></html>
